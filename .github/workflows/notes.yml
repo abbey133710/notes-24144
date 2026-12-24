@@ -1,0 +1,10 @@
+name: notes
+on: push
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: chmod +x build.sh && ./build.sh
+        env:
+          NOTES_SECRET: ${{ secrets.NOTES_SECRET }}
